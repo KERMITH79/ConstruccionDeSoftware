@@ -1,49 +1,60 @@
 # Contribuciones individuales y uso de IA
 
-Datos obtenidos del historial de issues, ramas y pull requests de GitHub (a fecha 2026-11-23). «Revisó/aprobó» indica quién dejó una aprobación en el PR.
+## Integrantes y alias en GitHub
 
-## Tabla de contribuciones
+| Nombre completo | Usuario / Alias en GitHub | Rol principal en el proyecto |
+|---|---|---|
+| Chim Canche Omar Sebastián | `KERMITH79` / `Omar Chim Canche` | Núcleo del dominio, punto de entrada `Main`, CI y documentación base |
+| Chi Polanco Iván Alejandro | `ivn-chipo` / `Ivan Chi` | Persistencia binaria con integridad SHA-256 y análisis inicial |
+| Caamal Tencle Mateo Alejandro | `MateoAlejandroCaamalTencle` | Interfaz gráfica Swing, integración de persistencia y validación de cierre |
+| Tello Mancilla Braulio | `BraulioTelloMancilla` | Pruebas de transición/rechazos, rendimiento (200 turnos) y evidencias CV |
 
-| Issue | Tema | Responsable(s) asignado(s) | Rama | PR (autor → aprobó) |
-|---|---|---|---|---|
-| #2 | Modelos base: Turno, Ventanilla, EstadoTurno | MateoAlejandroCaamalTencle | `feat/modelos-turno-y-cola-fifo` | #7 (KERMITH79 → ivn-chipo). El PR #18 de Mateo (`feature/issue-1-modelos-base`) se cerró sin fusionar. |
-| #3 | Cola FIFO y registro de turnos | KERMITH79 | `feat/modelos-turno-y-cola-fifo` | #7 (KERMITH79 → ivn-chipo) |
-| #4 | Asignación y finalización de atenciones | KERMITH79, BraulioTelloMancilla | `feat/asignacion-y-finalizacion` | #9 (KERMITH79 → ivn-chipo) |
-| #5 | Cancelación de turnos e historial | KERMITH79, ivn-chipo | `feat/cancelacion-y-historial` | #13 (KERMITH79 → ivn-chipo) |
-| #14 | Pruebas de registro, cola FIFO y cancelación | KERMITH79 | `test/suite-registro-fifo-cancelacion` | #19 (KERMITH79 → ivn-chipo) |
-| #15 | Pruebas de asignación, rechazos y transiciones | BraulioTelloMancilla | `15-suite-de-pruebas-junit-5-para-asignación-rechazos-y-transiciones` | #23 (BraulioTelloMancilla → KERMITH79). El PR #21 se cerró sin fusionar. |
-| #16 | Almacenamiento local y recuperación | MateoAlejandroCaamalTencle | — | La clase `AlmacenamientoArchivoTurnos` llegó en el commit `e435cc3` de ivn-chipo, dentro del PR #22 |
-| #17 | Manejo de errores de almacenamiento | ivn-chipo | `17-manejo-de-errores-de-almacenamiento-y-validación-de-datos` | #22 (ivn-chipo → MateoAlejandroCaamalTencle) |
-| #20 | Carpeta de evidencias de pruebas | BraulioTelloMancilla | — | Evidencias en `Analisis/Pruebas_de_Testeo/` (sin PR propio identificado) |
-| #9 | Vista principal: ventanillas y fila | MateoAlejandroCaamalTencle | `feature/issue-10-gui-controles-historial` | #31 (MateoAlejandroCaamalTencle → ivn-chipo) |
-| #10 | Registro, cancelación con confirmación, historial y alertas | ivn-chipo | `26-10-implementar-registro-cancelación-con-confirmación-historial-y-alertas` | #32 (ivn-chipo → KERMITH79). La interfaz de este issue y del #9 se integró en #31. |
-| #11 | Clase `Main` y arranque seguro | KERMITH79 | `feat/main-arranque-seguro` | #30 (KERMITH79 → ivn-chipo) |
-| #12 | Verificación de casos, desempeño y seguridad | BraulioTelloMancilla | `28-12-verificación-de-casos-desempeño-200-turnos-y-seguridad` | #33 (BraulioTelloMancilla → KERMITH79) |
-| #13 | README, matriz, revisión final y contribuciones | Los cuatro integrantes | `docs/readme-matriz-revision-final` | Este documento |
+---
 
-Otros PR: #1 (CI con SonarQube, KERMITH79); #6 (documentos de análisis, ivn-chipo); #8 y #10 (eliminación de `CalculadoraTest`, KERMITH79); #11 y #12 (eliminación de `Calculadora`, ivn-chipo); #24 (`cancelarTurno` y validación de reloj, MateoAlejandroCaamalTencle); #34 y #35 (integración de la vista en `Main`, MateoAlejandroCaamalTencle).
+## Tabla de contribuciones técnicas
+
+| Módulo / Issue | Descripción del trabajo realizado y participación por integrante |
+|---|---|
+| **Análisis inicial y entorno CI** (PR #1, #6) | **Iván (`ivn-chipo`):** Redactó la especificación inicial de requisitos funcionales, no funcionales y reglas de negocio en `Analisis/` (`RF.md`, `RFN.md`, `ReglasDeNegocio.md`).<br>**Omar (`KERMITH79`):** Configuró el pipeline de integración continua en `.github/workflows/ci.yml` y depuró los archivos plantilla del repositorio. |
+| **Modelos base y cola FIFO** (Issues #2, #3) | **Omar (`KERMITH79`):** Implementó la primera versión de las entidades `EstadoTurno`, `Turno` y `Ventanilla`, junto con la base de `SistemaGestionTurnos` para registrar turnos con secuencia incremental y consultar la fila en orden FIFO.<br>**Mateo (`MateoAlejandroCaamalTencle`):** Desarrolló una propuesta paralela de los modelos del dominio (PR #18), la cual se descartó tras unificar el diseño sobre la versión principal del núcleo. |
+| **Asignación, finalización y cancelación** (Issues #4, #5) | **Omar (`KERMITH79`), Braulio (`BraulioTelloMancilla`) e Iván (`ivn-chipo`):** Implementaron en `SistemaGestionTurnos` las operaciones para asignar el turno más antiguo a una ventanilla libre (`V01`–`V03`), finalizar la atención, cancelar turnos únicamente desde `EN_ESPERA` y consultar el historial completo. |
+| **Pruebas unitarias del dominio** (Issues #14, #15, #20) | **Omar (`KERMITH79`):** Estructuró y programó las suites de pruebas para registro, orden FIFO, cancelación e historial (`RegistroTurnosTest`, `ColaFifoTest`, `CancelacionTurnosTest`, `HistorialTurnosTest`).<br>**Braulio (`BraulioTelloMancilla`):** Desarrolló las pruebas unitarias de asignación múltiple, transiciones de estado y rechazos en `SistemaGestionTurnosTest`, además de documentar las evidencias de ejecución en `Analisis/Pruebas_de_Testeo/`. |
+| **Persistencia local e integridad de datos** (Issues #16, #17, PR #24) | **Iván (`ivn-chipo`):** Diseñó la interfaz `PersistenciaTurnos` e implementó `AlmacenamientoArchivoTurnos` (commit `e435cc3`), utilizando formato binario con encabezado mágico, huella SHA-256 para detectar corrupción y escritura atómica mediante archivos temporales; además adaptó `SistemaGestionTurnos` y `Turno` para reconstruir el estado al reiniciar y depuró métodos sin uso (`3874395`).<br>**Mateo (`MateoAlejandroCaamalTencle`):** Continuó sobre esa base agregando validación de reloj no nulo y constructores por defecto sin `Clock`, y corrigió `cancelarTurno` (commit `cb53bcb`, PR #24) para validar el estado `EN_ESPERA` *antes* de escribir en disco (evitando corromper el archivo ante cancelaciones inválidas), blindándolo con la prueba `cancelacionInvalidaNoAlteraArchivoPersistido`. |
+| **Punto de entrada `Main` e interfaz gráfica** (Issues #9, #10, #11) | **Omar (`KERMITH79`):** Implementó `Main.java` (commits `00376cb` y `3f08164`) con carga segura ante archivos dañados (`RD-03`), soporte *headless* para CI, `MainTest` y configuración de plugins en `pom.xml`.<br>**Iván (`ivn-chipo`):** Inició el planteamiento de los controles de registro, cancelación e historial (Issue #10).<br>**Mateo (`MateoAlejandroCaamalTencle`):** Construyó la interfaz completa en Java Swing en `VentanaPrincipal.java` (commit `90a42eb`, PR #31) con tarjetas de ventanillas (`V01`–`V03`), tabla FIFO, tabla de historial con distinción por texto y color de los 4 estados, confirmación explícita antes de cancelar y alertas de error en español; posteriormente integró `VentanaPrincipal` dentro de `Main.abrirVista` y eliminó el `main` duplicado (PRs #34 y #35). |
+| **Verificación integral, desempeño y seguridad** (Issue #12) | **Braulio (`BraulioTelloMancilla`):** Ejecutó los 10 casos de verificación (`CV-01` a `CV-10`) documentando capturas en `Analisis/Comprobacion CV/`, implementó `RendimientoTurnosTest` (200 turnos en $\le 2$ s) y realizó la auditoría de seguridad del repositorio. |
+| **Documentación final y cierre** (Issue #13) | **Los cuatro integrantes:** Elaboraron y revisaron `README.md`, `MatrizCumplimiento.md`, `RevisionFinal.md` (documentando oportunidades de refactorización sin implementarlas) y este registro de contribuciones. |
+
+---
 
 ## Registro de uso y validación de IA
 
-Reglas de uso del agente: [`CLAUDE.md`](../CLAUDE.md). El agente implementa en una rama; **la persona** revisa, ejecuta `git add`, `git commit` y `git push`, y abre el PR.
+Reglas de uso acordadas por el equipo: la IA se utiliza como apoyo para generar borradores de código, pruebas o documentación en ramas de trabajo; **cada integrante** revisa manualmente la propuesta, verifica la compilación y las pruebas automatizadas (`mvn test` / `mvn verify`) y abre el Pull Request correspondiente.
 
-### Claude Code (usado por KERMITH79)
+### Claude Code (usado por Chim Canche Omar Sebastián — `KERMITH79`)
 
 | Tarea | Aporte de la IA | Verificación humana |
 |---|---|---|
-| Issues #2 y #3 | Clases `EstadoTurno`, `Turno`, `Ventanilla`, `SistemaGestionTurnos` (registro y fila) y sus pruebas | Se ejecutó `mvn test`; revisión y aprobación del PR #7 por ivn-chipo |
-| Issue #4 | Asignación y finalización, `consultarVentanillas` y pruebas | `mvn test`; PR #9 aprobado por ivn-chipo |
-| Issue #5 | Cancelación e historial con pruebas | `mvn test`; PR #13 aprobado por ivn-chipo |
-| Issue #14 | Reorganización de pruebas en `RegistroTurnosTest`, `ColaFifoTest`, `CancelacionTurnosTest` y `HistorialTurnosTest` | `mvn test` con `BUILD SUCCESS`; PR #19 aprobado por ivn-chipo |
-| Issue #11 | `Main`, configuración de `exec-maven-plugin` y `maven-jar-plugin`, `MainTest` | `mvn test`; ejecución de la aplicación y del jar; el quality gate falló por cobertura (26.7 %) y se corrigieron las pruebas antes de fusionar; PR #30 aprobado por ivn-chipo |
-| Issue #13 | Borrador del README, la matriz de cumplimiento, la revisión final y esta tabla, a partir del código, de las pruebas y del historial de GitHub | Revisión por el equipo antes de fusionar (pendiente al redactar este documento) |
+| Issues #2 y #3 | Clases `EstadoTurno`, `Turno`, `Ventanilla`, `SistemaGestionTurnos` (registro y fila) y sus pruebas | Ejecución de `mvn test`; revisión y aprobación del PR #7 por Iván |
+| Issue #4 | Asignación y finalización, `consultarVentanillas` y pruebas | Ejecución de `mvn test`; PR #9 aprobado por Iván |
+| Issue #5 | Cancelación e historial con sus pruebas | Ejecución de `mvn test`; PR #13 aprobado por Iván |
+| Issue #14 | Reorganización de pruebas en `RegistroTurnosTest`, `ColaFifoTest`, `CancelacionTurnosTest` y `HistorialTurnosTest` | Ejecución de `mvn test` con `BUILD SUCCESS`; PR #19 aprobado por Iván |
+| Issue #11 | `Main`, configuración de `exec-maven-plugin` y `maven-jar-plugin`, `MainTest` | Ejecución de `mvn test`, prueba de la aplicación y del JAR; ajuste de cobertura tras fallo inicial del *quality gate* antes de fusionar el PR #30 |
+| Issue #13 | Borrador inicial del `README.md`, matriz de cumplimiento, revisión final y estructura base de contribuciones | Revisión y ajuste por todos los integrantes del equipo |
 
-### Otros integrantes
+### Gemini (usado por Caamal Tencle Mateo Alejandro — `MateoAlejandroCaamalTencle`)
 
-El uso de IA por parte de MateoAlejandroCaamalTencle, ivn-chipo y BraulioTelloMancilla no consta en el repositorio. **Cada integrante debe completar aquí su propio registro** (tarea, aporte de la IA y verificación humana) o indicar que no usó IA.
+| Tarea | Aporte de la IA | Verificación humana |
+|---|---|---|
+| Planificación y descomposición de la ERS (ADA-08 / inicio ADA-09) | Estructuración de la matriz comparativa de herramientas (JUnit 5, VS Code, GitHub Actions) y desglose de `ERS-SGTU-001` en issues por módulo | Revisión con el equipo y creación de los issues en el tablero de GitHub |
+| Propuesta inicial de entidades (Issue #2 / PR #18) | Borrador inicial de `EstadoTurno`, `Turno` y `Ventanilla` | Compilación local en VS Code y contraste con el núcleo unificado del equipo (se cerró PR #18 para evitar duplicación) |
+| Auditoría de persistencia y corrección en `cancelarTurno` (Issue #16 / commit `cb53bcb` / PR #24) | Detección de escritura prematura en disco antes de validar el estado `EN_ESPERA`, propuesta de constructores sin `Clock` y prueba `cancelacionInvalidaNoAlteraArchivoPersistido` | Ejecución de `mvn verify` comprobando que las pruebas de persistencia y regresión pasan sin corromper el archivo `.dat` |
+| Interfaz gráfica Swing `VentanaPrincipal` (Issues #9 y #10 / commit `90a42eb` / PR #31) | Implementación de `VentanaPrincipal.java` (tarjetas de ventanillas `V01`–`V03`, tablas FIFO e historial de 4 estados, confirmación al cancelar y mensajes de error en español) | Ejecución de suite completa con `mvn test` (52 pruebas ejecutadas, 0 fallos) y pruebas manuales de cada operación en la ventana |
+| Integración de `VentanaPrincipal` en `Main` (PRs #34 y #35) | Conexión de `VentanaPrincipal` en `Main.abrirVista` manteniendo modo *headless*, eliminación de `main` duplicado y protección de `ex.getCause()` en diálogos de error | Ejecución de `mvn test` y arranque directo desde `Main` en VS Code comprobando la carga y persistencia entre reinicios |
+| Auditoría final y registro de contribuciones (Issue #13) | Revisión de cumplimiento del repositorio frente a `ERS-SGTU-001`, detección del archivo residual `a.out` y redacción de la tabla de contribuciones por integrante | Inspección manual de los archivos `.md`, limpieza de raíz y validación final del repositorio |
+
+### Otros integrantes (`ivn-chipo` y `BraulioTelloMancilla`)
 
 | Integrante | Tarea | Aporte de la IA | Verificación humana |
 |---|---|---|---|
-| MateoAlejandroCaamalTencle | _Por completar_ | _Por completar_ | _Por completar_ |
-| ivn-chipo | _Por completar_ | _Por completar_ | _Por completar_ |
-| BraulioTelloMancilla | _Por completar_ | _Por completar_ | _Por completar_ |
+| Chi Polanco Iván Alejandro (`ivn-chipo`) | _Completar con su herramienta/tarea o indicar si no usó IA_ | _Por completar_ | _Por completar_ |
+| Tello Mancilla Braulio (`BraulioTelloMancilla`) | _Completar con su herramienta/tarea o indicar si no usó IA_ | _Por completar_ | _Por completar_ |
