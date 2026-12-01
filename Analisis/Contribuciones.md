@@ -52,9 +52,18 @@ Reglas de uso acordadas por el equipo: la IA se utiliza como apoyo para generar 
 | Integración de `VentanaPrincipal` en `Main` (PRs #34 y #35) | Conexión de `VentanaPrincipal` en `Main.abrirVista` manteniendo modo *headless*, eliminación de `main` duplicado y protección de `ex.getCause()` en diálogos de error | Ejecución de `mvn test` y arranque directo desde `Main` en VS Code comprobando la carga y persistencia entre reinicios |
 | Auditoría final y registro de contribuciones (Issue #13) | Revisión de cumplimiento del repositorio frente a `ERS-SGTU-001`, detección del archivo residual `a.out` y redacción de la tabla de contribuciones por integrante | Inspección manual de los archivos `.md`, limpieza de raíz y validación final del repositorio |
 
-### Otros integrantes (`ivn-chipo` y `BraulioTelloMancilla`)
+### Copilot (usado por Chi Polanco Iván Alejandro — `ivn-chipo`)
+
+| Tarea | Aporte de la IA | Verificación humana |
+|---|---|---|
+| Análisis inicial y entorno del repositorio (PR #6) | Redacción asistida de `Analisis/RF.md`, `Analisis/RFN.md` y `Analisis/ReglasDeNegocio.md`, además de actualizar el `README.md` con el resumen de la especificación | Revisión de los documentos por Iván y el equipo; aprobación e integración en el PR #6 |
+| Issues #16 y #17 | Implementó `PersistenciaTurnos` y `AlmacenamientoArchivoTurnos`, integró el guardado y la recuperación en `SistemaGestionTurnos` y `Turno`, y añadió `PersistenciaTurnosTest` para comprobar la persistencia y los datos dañados | Ejecución de las pruebas de persistencia y revisión del código; integración mediante los PR #22 y #32 |
+| Persistencia, integridad y errores (commits `e435cc3`, `3874395` y `414e0c0`) | Eliminó métodos inutilizados en `SistemaGestionTurnos`, aclaró los mensajes de error de persistencia y añadió una prueba específica en `PersistenciaTurnosTest` | Ejecución de `mvn test` y revisión de la solución antes de integrarla en el PR #32 |
+| Issue #10 | Participó en el planteamiento inicial de los controles de registro, cancelación e historial y revisó su integración en la interfaz | Revisión de la ventana final de Mateo en el PR #31 y pruebas manuales de las operaciones |
+| Issue #13 | Revisó y ajustó la documentación final junto con el equipo para mantenerla coherente con el repositorio | Validación conjunta del `README.md`, la matriz, la revisión final y el registro de contribuciones |
+
+### Otros integrantes (`BraulioTelloMancilla`)
 
 | Integrante | Tarea | Aporte de la IA | Verificación humana |
 |---|---|---|---|
-| Chi Polanco Iván Alejandro (`ivn-chipo`) | _Completar con su herramienta/tarea o indicar si no usó IA_ | _Por completar_ | _Por completar_ |
 | Tello Mancilla Braulio (`BraulioTelloMancilla`) | _Completar con su herramienta/tarea o indicar si no usó IA_ | _Por completar_ | _Por completar_ |
