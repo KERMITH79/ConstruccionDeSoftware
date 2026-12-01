@@ -42,11 +42,15 @@ public final class Main {
         return 0;
     }
 
-    /** Enlace con la vista principal; se reemplaza por la ventana Swing al integrar los issues de interfaz (#9, #10). */
+    /** Abre la ventana principal Swing cuando hay entorno gráfico; en headless informa por consola. */
     static void abrirVista(SistemaGestionTurnos sistema) {
-        notificar("Gestión de turnos", "Sistema iniciado: " + sistema.consultarHistorial().size()
-                + " turno(s) registrado(s), " + sistema.consultarFila().size() + " en espera.",
-                JOptionPane.INFORMATION_MESSAGE);
+        if (GraphicsEnvironment.isHeadless()) {
+            notificar("Gestión de turnos", "Sistema iniciado: " + sistema.consultarHistorial().size()
+                    + " turno(s) registrado(s), " + sistema.consultarFila().size() + " en espera.",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        SwingUtilities.invokeLater(() -> new VentanaPrincipal(sistema).setVisible(true));
     }
 
     static void mostrarError(String mensaje) {

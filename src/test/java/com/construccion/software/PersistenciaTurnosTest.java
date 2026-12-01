@@ -95,6 +95,38 @@ class PersistenciaTurnosTest {
         assertEquals(EstadoTurno.EN_ESPERA, pendiente.getEstado());
     }
 
+    @Test
+    void operacionesCon200TurnosRespondenEnMenosDeDosSegundos() {
+        Path archivo = directorioTemporal.resolve("turnos-200.dat");
+        SistemaGestionTurnos sistema = new SistemaGestionTurnos(RELOJ, archivo);
+        for (int i = 0; i < 199; i++) {
+            sistema.registrarTurno();
+        }
+
+        long inicioRegistro = System.nanoTime();
+        Turno turno200 = sistema.registrarTurno();
+        long msRegistro = (System.nanoTime() - inicioRegistro) / 1_000_000;
+
+        long inicioFila = System.nanoTime();
+        List<Turno> fila = sistema.consultarFila();
+        long msFila = (System.nanoTime() - inicioFila) / 1_000_000;
+
+        long inicioAsignacion = System.nanoTime();
+        sistema.asignarSiguiente("V01");
+        long msAsignacion = (System.nanoTime() - inicioAsignacion) / 1_000_000;
+
+        long inicioFinalizacion = System.nanoTime();
+        sistema.finalizarAtencion("V01");
+        long msFinalizacion = (System.nanoTime() - inicioFinalizacion) / 1_000_000;
+
+        assertEquals("T200", turno200.getId());
+        assertEquals(200, fila.size());
+        assertTrue(msRegistro < 2000, "Registro con 200 turnos excedió 2s: " + msRegistro + " ms");
+        assertTrue(msFila < 2000, "Consulta de fila con 200 turnos excedió 2s: " + msFila + " ms");
+        assertTrue(msAsignacion < 2000, "Asignación con 200 turnos excedió 2s: " + msAsignacion + " ms");
+        assertTrue(msFinalizacion < 2000, "Finalización con 200 turnos excedió 2s: " + msFinalizacion + " ms");
+    }
+
     private static final class PersistenciaFalla implements PersistenciaTurnos {
 
         private List<Registro> registros = List.of();
